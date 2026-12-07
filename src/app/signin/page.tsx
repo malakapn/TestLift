@@ -31,12 +31,12 @@ export default function SignInPage() {
     window.location.href = "/workflow";
   }
 
-  async function handleGithubSignIn() {
+  async function handleOAuthSignIn(provider: "google" | "github") {
     if (!supabase) return;
     setMessage("");
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || window.location.origin;
     const { error } = await supabase.auth.signInWithOAuth({
-      provider: "github",
+      provider,
       options: {
         redirectTo: `${appUrl}/auth/callback?next=/workflow`,
       },
@@ -56,10 +56,17 @@ export default function SignInPage() {
           </p>
         )}
 
-        <div className="mt-6">
+        <div className="mt-6 grid gap-2">
           <button
             type="button"
-            onClick={() => void handleGithubSignIn()}
+            onClick={() => void handleOAuthSignIn("google")}
+            className="w-full rounded-[10px] border border-[var(--border)] bg-transparent px-4 py-2.5 font-medium text-[var(--txt)] transition hover:border-[var(--border2)]"
+          >
+            Continue with Google
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleOAuthSignIn("github")}
             className="w-full rounded-[10px] border border-[var(--border)] bg-transparent px-4 py-2.5 font-medium text-[var(--txt)] transition hover:border-[var(--border2)]"
           >
             Continue with GitHub
