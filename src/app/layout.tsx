@@ -1,24 +1,31 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Syne, DM_Sans, DM_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { GlobalNav } from "@/components/global-nav";
 
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["700", "800"],
+// Bundled latin files. next/font/google fetches CSS at build time, and Google
+// sometimes returns extensionless font URLs that crash `next build`.
+const syne = localFont({
+  src: "./fonts/syne-latin.woff2",
+  weight: "700 800",
   variable: "--font-heading",
+  display: "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin.woff2",
+  weight: "300 500",
   variable: "--font-body",
+  display: "swap",
 });
 
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const dmMono = localFont({
+  src: [
+    { path: "./fonts/dm-mono-400-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-mono-500-latin.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
